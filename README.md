@@ -103,7 +103,7 @@ uv run pytest
 
 ### 1. Decode Roofline & Optional Unit Cost (\$/1M Tokens)
 
-Predict generation throughput, TPOT latency, and optional cost per million tokens (using a user-supplied `--rate`):
+Compute the decode-speed **ceiling** (memory bandwidth limit; real engines are slower, see [Validation](#-validation-against-real-hardware)) and, if you pass your own hourly `--rate`, the cost per million tokens. `0.44` below is only an example rate, not a quoted price:
 
 ```bash
 infersize cost --model qwen2.5-7b --gpu rtx4090 --batch-size 16 --context 2048 --rate 0.44
@@ -122,7 +122,8 @@ Output:
                                               GB/s)   saturation
   DRAM Read / Step                         17.11 GB   Weights: 15.23 GB, KV-Cache: 1.88 GB
   Time Per Output Token                     21.2 ms   47.1 tok/s per user stream
-  (TPOT)
+  (TPOT)                                              (bandwidth ceiling; real engines
+                                                      are slower, see --overhead-ms)
   Aggregate Throughput                  754.1 tok/s   Total generation across B=16 streams
   Hourly Token Capacity         2,714,704 tokens/hr   Maximum tokens generated per running hour
  ───────────────────────────────────────────────────────────────────────────────
